@@ -7,6 +7,11 @@ description: Create one or more git worktrees from pristine repos into ~/Documen
 
 Creates isolated git worktrees off of pristine repos so the user can work on multiple tickets in parallel without disturbing the master checkout.
 
+> **Git: no commits, no pushes.** This skill never runs `git commit`, `git push`, `gh pr create`,
+> `gh pr merge`, or anything that rewrites history (`--amend`, rebase, force-push). Leave the changes
+> in the working tree and give the user the exact commands to run. Only do one of these if the user
+> asks for that exact action in their current message — approval from earlier doesn't carry over.
+
 ## Layout
 
 - **Source (pristine)**: `~/Documents/pristine/backEnd/<repo>` and `~/Documents/pristine/frontEnd/<repo>`

@@ -88,6 +88,18 @@ Use the Atlassian MCP (`mcp__claude_ai_Atlassian__*`, cloudId `vendasta.jira.com
   Use `END` = day *after* the last work day (e.g. range Jun 1–5 → `updated <= "2026-06-06"`) so the final day isn't truncated. Include every status that changed in the window: Done, Won't Fix, In Progress.
   Only use `sprint in openSprints() AND assignee = currentUser()` as a *supplement* when the user specifically asks "what's in my sprint" — never as the sole source of completed work.
 - For a parent story's delivery state, query its subtasks: `parent = TIF-X` and report which are Done vs To Do (signals "main feature delivered, follow-ups remain").
+- **Tickets I created this week** (often handed to a teammate, e.g. an RFC ticket for someone else to write):
+  `reporter = currentUser() AND created >= "START" AND created <= "END"`.
+- **Tickets I reported that someone else fixed.** When the user names one, read its reporter, assignee, created date and comments, and find the fix PR (`gh search prs "<KEY>" --owner=vendasta`). The win is that the user found and wrote up the problem and kept it alive until it got fixed. Say how long it sat.
+
+### 3b. Gather Confluence
+
+A lot of the user's leverage is written, not coded: RFC review comments, ticket breakdowns, PBR docs, playbook pages. Always run:
+```
+searchConfluenceUsingCql:
+  cql: contributor = currentUser() AND lastmodified >= "START" ORDER BY lastmodified DESC
+```
+Group comments by page. For RFC/spike comments, pull out the 2–4 real problems they caught, in plain words (e.g. "anonymous web chat visitors were filtered out, so most web chat would vanish from every tile"). Those are the business impact of the review.
 
 ### 4. Synthesize the draft
 
@@ -95,6 +107,7 @@ Write the five answers. Style rules (the user's stated preference):
 
 - **Bullet points.** Technical, brief, value-forward. "Generous but not too much" — roughly 3–5 bullets per answer.
 - **Each win bullet:** lead with the outcome/value, then the technical substance, then ship state (e.g. *Deployed to PROD*, *In review*, *In progress — core delivered, follow-ups open*). Reference ticket keys and PR numbers.
+- **Every win states its impact explicitly** — a sub-bullet starting `Impact:` that says who benefits and what changes for them, in plain words. Take the numbers from the ticket's Impact / Problem / Evidence sections (e.g. "~1,000 false 'having trouble' replies a month to website visitors"). If the ticket gives no number, describe the user-visible effect and don't invent one. The reviews bullet gets one too, at the theme level (what the approved PRs unblocked or protected).
 - **Wins** = authored PRs that merged/shipped + meaningful reviews/approvals + manual investigations/escalations from notes.
 - **List approved PRs explicitly.** In the reviews bullet (or a short sub-list under Wins), give each approved PR as **`#<id>` · `<repo/microservice>` · short name** — e.g. `#2533 · conversation · compress images at upload for multi-image MMS`. The user wants the id, the microservice/repo it's in, and what it was — not a prose blur that hides which PR was which. If there are many, group by repo.
 - **Team-goal contribution** = group wins under themes the team cares about: reliability (monitors cleared, error floods stopped), product value (customer-requested features, complaints closed), customer/partner support (escalations unblocked), code quality/velocity (reviews, refactors).
@@ -105,6 +118,20 @@ Write the five answers. Style rules (the user's stated preference):
 - **Mood** = don't fabricate. Optionally offer a one-line suggestion ("looks like a heavy reliability week — Good/Neutral?") and let the user pick.
 
 Map ticket/PR work to *value* using the ticket description's Impact/Problem/AC fields, not just the title.
+
+**Always cover both kinds of impact — business AND team.** The user asked for this explicitly; team help alone isn't enough.
+- **Business impact:** what changes for customers, partners or the company — money, risk, deadlines, abuse stopped, customer trust. Use the ticket's numbers (e.g. "N businesses affected", "a model that shuts down on <date>").
+- **Team impact:** who got unblocked, what got easier to decide, which teammate's work moved because of the user (reviews, RFC feedback, tickets written for others, PBRs run, people brought in).
+- **Every win also says what would have happened if it wasn't done, or wasn't done in time** — an `If not done:` line under `Impact:`. Tie it to a real date or number where the ticket gives one (a model shutdown date, a temporary fix that expires, how many people are affected per day). This is what makes the importance obvious to a manager; the outcome alone undersells it. If there's no honest answer, leave the line out rather than inventing a disaster.
+- In Wins, each bullet's `Impact:` line names the business side. In "How did your work contribute", group by the user's growth themes below and name the team side.
+
+**Patterns from past updates** (`~/Documents/gp/Lattice_all_AK_Vendasta-Updates-Responses-Log-*.csv`, the user's own Lattice history — read it for tone if unsure):
+- **Growth-plan themes** frame the team-goals answer: *Theme 1 — sustain L3 delivery as the work scales* (shipping while interrupted: TSE, escalations), *Theme 2 — scope from feature to system* (RFCs, root causes over patches, one design instead of N tickets), *Theme 3 — from helping to formally multiplying* (tooling, docs, breakdowns, reviews that others build on). Name the theme a win serves.
+- **Credit people by name** — who the user paired with, invited, or handed work to (Mason, Brad, Chigozie, Rodrigo…). Collaboration is a win, not a footnote.
+- **Investigations count even when no code shipped:** say what was found and how (BigQuery check, logs, Temporal run, Twilio API test). If the answer contradicts what a ticket claimed ("marked done in August, but BigQuery showed 267 still left"), say so — that's the win.
+- **Own course corrections honestly and briefly:** "started down X, saw it was the wrong path, switched to Y". It reads as judgment, not failure.
+- **Meetings the user ran** (PBR, sprint review, design calls) and decisions they drove go in Wins with who was there and what got decided.
+- **Docs and Confluence updates** are wins: link or name the page.
 
 ### 5. Present
 

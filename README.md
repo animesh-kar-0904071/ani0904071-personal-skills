@@ -34,6 +34,12 @@ Reviews a pull request. Checks out the branch, reads the diff, and gives feedbac
 conventions, and things worth simplifying. The comment style is deliberate: what's wrong → what
 actually breaks for a user → what to do instead. No jargon, no severity labels, no pattern names.
 
+### `tdd`
+Test-first loop for Go services and Angular. Write one failing test, check it fails for the right
+reason, write the least code that makes it pass, then repeat for the next case — always covering a
+normal path, a failure path and an odd input. Ships with `go.md` and `galaxy-angular.md` for the
+test setup in each language.
+
 ### `jira-context`
 Pulls everything attached to a Jira issue in one go — the description, every comment, screenshots,
 and any files hanging off it. I use it before touching code so I'm not working from a one-line

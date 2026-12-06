@@ -11,6 +11,11 @@ Tear down the isolated worktrees created by `/worktree-create` and delete the
 branches behind them **only if their PR has been merged**. This is the inverse
 of `worktree-create`, and uses the same layout.
 
+> **Git: no commits, no pushes.** This skill never runs `git commit`, `git push`, `gh pr create`,
+> `gh pr merge`, or anything that rewrites history (`--amend`, rebase, force-push). Leave the changes
+> in the working tree and give the user the exact commands to run. Only do one of these if the user
+> asks for that exact action in their current message — approval from earlier doesn't carry over.
+
 ## Why deleting the folder by hand isn't enough
 
 A worktree is just a linked working directory pointing back to the **one** repo

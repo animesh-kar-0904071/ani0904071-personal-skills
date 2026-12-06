@@ -7,6 +7,11 @@ description: Pull latest master/main into every git repo under ~/Documents/prist
 
 Updates every git repository under `/Users/akar/Documents/pristine/` to the latest origin master (or main, whichever the repo uses).
 
+> **Git: no commits, no pushes.** This skill never runs `git commit`, `git push`, `gh pr create`,
+> `gh pr merge`, or anything that rewrites history (`--amend`, rebase, force-push). Leave the changes
+> in the working tree and give the user the exact commands to run. Only do one of these if the user
+> asks for that exact action in their current message — approval from earlier doesn't carry over.
+
 ## Layout
 
 - `~/Documents/pristine/backEnd/*` — Vendasta Go microservices (one repo per subdirectory)
